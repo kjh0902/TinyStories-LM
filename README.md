@@ -16,9 +16,11 @@ Run the commands below from the project root.
 
 ## Data
 
-Dataset download links: **TODO**.
+Processed training data (`train.parquet`): [Google Drive](https://drive.google.com/drive/folders/1Sk6kFrMuIk31kB5Oj30prTouBx90g-pt?usp=drive_link).
 
-Place the original files under this layout:
+Download the Parquet file to `processed/train.parquet` to skip preprocessing and start with `python -m lm tokenizer` and `python -m lm cache`.
+
+To rebuild the processed data, place the original files under this layout. Original dataset download links: **TODO**.
 
 ```text
 dataset/
@@ -97,14 +99,42 @@ Standalone export defaults to T=1.1. It divides the output logits by the chosen 
 
 The official scorer uses context 1,024 and stride 256. It scores every token after the first once and divides total negative log2-likelihood by the normalized text's UTF-8 byte count.
 
-Recorded public practice results for Epoch 46 EMA:
+## Results
 
-| Temperature | BPB |
-| --- | --- |
-| 1.0 | 0.90546 |
-| 1.1 | 0.89819 |
+Scores are BPB (lower is better). Practice scores use `leaderboard-kit/practice.txt`.
 
-These are practice scores, not private leaderboard results. Raw datasets, token caches, checkpoints, and generated submissions are excluded from the repository.
+Recorded scores by epoch at T=1:
+
+| Epoch | Leaderboard BPB | Practice BPB |
+| --- | --- | --- |
+| 1 | 0.98805 | 0.9796 |
+| 12 | 0.9504 | 0.9416 |
+| 13 | 0.9494 | 0.9407 |
+| 21 | 0.9398 | 0.9325 |
+| 22 | 0.9388 | 0.9327 |
+| 27 | 0.9344 | 0.9263 |
+| 28 | 0.9334 | 0.9263 |
+| 34 | 0.9260 | 0.9166 |
+| 36 | 0.9246 | 0.9167 |
+| 43 | 0.9178 | 0.9098 |
+| 44 | 0.916 | 0.9078 |
+| **46** | **0.9148** | **0.9054** |
+| 48 | 0.9149 | 0.9056 |
+
+Temperature scaling of the Epoch 46 EMA weights:
+
+| Temperature | Leaderboard BPB | Practice BPB |
+| --- | --- | --- |
+| 1.0 | 0.9148 | 0.9054 |
+| 1.08 | — | 0.89844 |
+| 1.09 | — | 0.89825 |
+| 1.10 | — | **0.89819** |
+| 1.11 | — | 0.89828 |
+| 1.12 | — | 0.89851 |
+
+A dash indicates a leaderboard score has not been reported. T=1.10 gives the lowest Practice BPB among these temperatures and is the default export setting.
+
+Raw datasets, token caches, checkpoints, and generated submissions are excluded from the repository.
 
 ## Leaderboard submission
 

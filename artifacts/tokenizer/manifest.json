@@ -1,0 +1,16 @@
+{
+  "source_sha256": "070bfbb217d780d9cd90c2eb2a942de401679f93adc7f99fdccd04aaf39de72e",
+  "settings": {
+    "vocab_size": 8192,
+    "min_frequency": 2
+  },
+  "bytelevel_regex": true,
+  "add_prefix_space": false,
+  "normalizer": null,
+  "special_tokens": [],
+  "joined_spacing": true,
+  "fingerprint": "1f2602740bffc9f53896da7be02b1542bf34ebbe5a97adf0279bc1c0aacd3266",
+  "stories": 5836873,
+  "tokenizer_sha256": "5f556b7fb51bb52bdf45259b1c477ca1f669d704d0ecc038164747d3eefa5dc7",
+  "seconds": 132.58369762916118
+}

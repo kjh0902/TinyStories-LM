@@ -1,0 +1,50 @@
+[data]
+train = "processed/train.parquet"
+practice = "leaderboard-kit/practice.txt"
+tokenizer_dir = "artifacts/tokenizer"
+cache_dir = "artifacts/token_cache"
+batch_size = 2048
+
+[tokenizer]
+vocab_size = 8192
+min_frequency = 2
+
+[model]
+vocab_size = 8192
+dim = 384
+ffn_dim = 960
+layers = 14
+query_heads = 6
+kv_heads = 3
+head_dim = 64
+context = 1024
+rope_theta = 10000.0
+norm_eps = 0.000001
+
+[training]
+epochs = 48
+micro_batch = 16
+accumulation = 2
+seed = 42
+peak_lr = 0.001
+min_lr = 0.00005
+warmup_fraction = 0.01
+recurrence_fraction = 0.35
+clip_norm = 1.0
+ema_decay = 0.999
+checkpoint_interval = 1000
+log_interval = 10
+device = "cuda"
+
+[optimizer]
+muon_momentum = 0.95
+muon_ns_steps = 5
+weight_decay = 0.1
+adam_beta1 = 0.9
+adam_beta2 = 0.95
+adam_eps = 0.00000001
+
+[verification]
+warmup_steps = 10
+measure_steps = 30
+cpu_threads = 8

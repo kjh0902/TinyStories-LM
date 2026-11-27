@@ -28,7 +28,7 @@ Processed training data (`train.parquet`): [Google Drive](https://drive.google.c
 
 Download the Parquet file to `processed/train.parquet` to skip preprocessing and start with `python -m lm tokenizer` and `python -m lm cache`.
 
-To rebuild the processed data, place the original files under this layout. Original dataset download links: **TODO**.
+To rebuild the processed data, place the original files under this layout. 
 
 ```text
 dataset/

@@ -16,6 +16,14 @@ Run the commands below from the project root.
 
 ## Data
 
+The training corpus combines the following five datasets:
+
+- Children-Stories-Collection
+- SimpleStories
+- Stories-by-Complexity
+- Synthetic-Childrens-Stories
+- TinyStoriesV2-GPT4
+
 Processed training data (`train.parquet`): [Google Drive](https://drive.google.com/drive/folders/1Sk6kFrMuIk31kB5Oj30prTouBx90g-pt?usp=drive_link).
 
 Download the Parquet file to `processed/train.parquet` to skip preprocessing and start with `python -m lm tokenizer` and `python -m lm cache`.
@@ -126,13 +134,13 @@ Temperature scaling of the Epoch 46 EMA weights:
 | Temperature | Leaderboard BPB | Practice BPB |
 | --- | --- | --- |
 | 1.0 | 0.9148 | 0.9054 |
-| 1.08 | — | 0.89844 |
-| 1.09 | — | 0.89825 |
-| 1.10 | — | **0.89819** |
-| 1.11 | — | 0.89828 |
-| 1.12 | — | 0.89851 |
+| 1.08 | 0.9072 | 0.89844 |
+| 1.09 | 0.9070 | 0.89825 |
+| **1.10** | **0.9069** | **0.89819** |
+| 1.11 | 0.9069 | 0.89828 |
+| 1.12 | 0.90713 | 0.89851 |
 
-A dash indicates a leaderboard score has not been reported. T=1.10 gives the lowest Practice BPB among these temperatures and is the default export setting.
+The final submission uses the Epoch 46 EMA weights with temperature 1.10. This setting gives the lowest Practice BPB among the tested temperatures and is the default export setting.
 
 Raw datasets, token caches, checkpoints, and generated submissions are excluded from the repository.
 
